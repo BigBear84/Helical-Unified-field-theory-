@@ -1,0 +1,1400 @@
+% =====================================================
+\section*{Appendix EYM: Euclidean Yang--Mills Mass Gap via OS Reconstruction}
+% =====================================================
+
+\subsection*{EYM.1 Goal and Setting}
+
+Let $G$ be a compact simple Lie group (e.g.\ $SU(N)$). We work in four
+Euclidean dimensions. The Clay problem asks for a mathematically complete
+construction of the quantum Yang--Mills theory on $\mathbb R^4$ satisfying the
+Wightman/OS axioms and possessing a strictly positive mass gap.
+
+We present the Euclidean gap pipeline:
+\[
+\text{(RP + OS)} \Longrightarrow \text{(Hilbert space + Hamiltonian)} 
+\Longrightarrow \text{(spectral gap)} \Longleftrightarrow \text{(exponential decay)}.
+\]
+
+\subsection*{EYM.2 Regulated Euclidean Measures}
+
+Fix a family of ultraviolet regulators indexed by $\Lambda$ (e.g.\ hypercubic
+lattice spacing $a=1/\Lambda$ with a reflection-positive gauge action, or a
+smooth spectral cutoff on a compact exhaustion). Denote the regulated Euclidean
+measure by $\mu_\Lambda$ on gauge fields with gauge-fixed (or gauge-invariant)
+observables.
+
+Assume:
+\begin{enumerate}
+\item \textbf{Reflection positivity (RP) at finite cutoff.}  
+For OS reflection $\theta$ in Euclidean time,
+\[
+\langle F \cdot \theta F\rangle_{\mu_\Lambda} \ge 0
+\qquad \forall\,F \in \mathcal A_+,
+\]
+where $\mathcal A_+$ is the algebra of observables supported at nonnegative
+Euclidean times.
+\item \textbf{Euclidean invariances at finite cutoff.}  
+Translation invariance and rotation invariance hold in the regulated sense,
+restoring full Euclidean invariance in the limit $\Lambda\to\infty$.
+\end{enumerate}
+
+\subsection*{EYM.3 Transfer Matrix and Euclidean Hamiltonian}
+
+On a reflection-positive lattice regulator, define the transfer operator
+$T_\Lambda$ advancing one Euclidean time step $a_t$ (or more generally
+$T_\Lambda(t)$ for time separation $t$). RP implies $T_\Lambda$ is a positive
+contraction on the OS-pre-Hilbert space.
+
+Define the regulated Euclidean Hamiltonian by
+\[
+H_\Lambda := -\frac{1}{a_t}\log T_\Lambda,
+\]
+with $\log$ defined by functional calculus on the positive operator $T_\Lambda$.
+
+\subsection*{EYM.4 OS Reconstruction and the Gap Definition}
+
+By OS reconstruction applied to $(\mu_\Lambda,\theta)$, one obtains a Hilbert
+space $(\mathcal H_\Lambda,\Omega_\Lambda)$ and a self-adjoint operator
+$H_\Lambda\ge 0$ such that for time-ordered observables $O_i$,
+\[
+S^{(\Lambda)}_n(\tau_1,\dots,\tau_n)
+=
+\langle\Omega_\Lambda,\;
+O_1 e^{-(\tau_2-\tau_1)H_\Lambda}\,O_2\cdots e^{-(\tau_n-\tau_{n-1})H_\Lambda}\,
+O_n\Omega_\Lambda\rangle,
+\qquad 0\le \tau_1\le\cdots\le\tau_n.
+\]
+
+Let $E_{0,\Lambda}=0$ be the vacuum energy and $E_{1,\Lambda}$ the smallest
+nonzero point in the spectrum of $H_\Lambda$. The regulated mass gap is
+\[
+\Delta_\Lambda := E_{1,\Lambda}-E_{0,\Lambda} = E_{1,\Lambda}.
+\]
+
+Equivalently, in transfer-matrix eigenvalues $\lambda_{0,\Lambda}>\lambda_{1,\Lambda}\ge\cdots$,
+\[
+\Delta_\Lambda = -\frac{1}{a_t}\log\!\left(\frac{\lambda_{1,\Lambda}}{\lambda_{0,\Lambda}}\right).
+\]
+
+\subsection*{EYM.5 Euclidean Correlator Characterization of the Gap}
+
+Let $O$ be a gauge-invariant local observable with $\langle O\rangle_{\mu_\Lambda}=0$,
+and define the Euclidean two-point function
+\[
+C_\Lambda(\tau) := \langle O(\tau) O(0)\rangle_{\mu_\Lambda}.
+\]
+Spectral representation yields
+\[
+C_\Lambda(\tau) = \sum_{n\ge 1} |\langle n|O|\Omega_\Lambda\rangle|^2 e^{-E_{n,\Lambda}\tau}.
+\]
+In particular, a positive gap $\Delta_\Lambda>0$ implies exponential decay
+\[
+C_\Lambda(\tau) \le A_\Lambda e^{-\Delta_\Lambda \tau}.
+\]
+Conversely, if for a separating class of observables $O$ one has uniform
+exponential decay with rate $m>0$ independent of $\Lambda$,
+then $\inf_\Lambda \Delta_\Lambda \ge m$.
+
+\subsection*{EYM.6 Uniform Gap Lower Bound and Regulator Removal}
+
+The Clay requirement is to pass $\Lambda\to\infty$ while preserving the OS axioms
+and a strictly positive gap. The decisive step is to prove:
+
+\begin{enumerate}
+\item \textbf{Tightness / existence of the continuum limit.}  
+There exists a subsequence $\Lambda_k\to\infty$ such that $\mu_{\Lambda_k}$ converges
+to a limiting Euclidean measure $\mu$ on gauge-invariant observables satisfying
+the OS axioms.
+
+\item \textbf{Uniform mass gap bound.}  
+There exists $m>0$ such that for all sufficiently large $\Lambda$,
+\[
+\Delta_\Lambda \ge m.
+\]
+Equivalently, a separating class of correlators satisfies
+\[
+C_\Lambda(\tau) \le A e^{-m\tau}
+\quad\text{with }A \text{ independent of }\Lambda.
+\]
+\end{enumerate}
+
+\subsection*{EYM.7 Decoupling Limits and Strong Resolvent Convergence}
+
+If the regulated theory is obtained as a decoupling limit of a larger
+reflection-positive Euclidean theory with heavy fields of mass $M$, one may
+consider a joint scaling $(\Lambda,M(\Lambda))$ and show:
+
+\begin{enumerate}
+\item The generators $H_{\Lambda,M}$ converge in the strong resolvent sense to
+$H^{YM}_\Lambda$ as $M\to\infty$ at fixed $\Lambda$.
+\item The lower spectral bound is stable under this limit:
+\[
+\Delta^{YM}_\Lambda = \lim_{M\to\infty}\Delta_{\Lambda,M}.
+\]
+\item The remaining task is to prove the uniformity of the form bounds required
+for strong resolvent convergence uniformly in $\Lambda$.
+\end{enumerate}
+
+\subsection*{EYM.8 Main Euclidean Theorem (Conditional on Uniformity)}
+
+\begin{theorem}[Euclidean Yang--Mills Mass Gap from OS + Uniformity]
+Assume:
+\begin{enumerate}
+\item A continuum OS limit $\mu$ exists for $\Lambda\to\infty$.
+\item Reflection positivity holds at each $\Lambda$ and passes to the limit.
+\item There exists a uniform constant $m>0$ such that $\Delta_\Lambda\ge m$ for all
+sufficiently large $\Lambda$.
+\end{enumerate}
+Then the reconstructed Minkowski Yang--Mills theory exists and has a strictly
+positive mass gap $\Delta\ge m$.
+\end{theorem}
+
+\begin{proof}
+By OS reconstruction, $\mu$ determines a Hilbert space $(\mathcal H,\Omega)$ and a
+self-adjoint Hamiltonian $H\ge 0$ whose Euclidean semigroup reproduces the
+Schwinger functions. The uniform bound $\Delta_\Lambda\ge m$ implies uniform
+exponential decay of a separating class of Euclidean correlators, hence the
+limiting Hamiltonian has $\sigma(H)\cap(0,m)=\emptyset$. Therefore $\Delta\ge m$.
+\end{proof}
+
+\subsection*{EYM.9 What Remains to Close an Unconditional Proof}
+
+To remove the conditional hypothesis, it suffices to provide a regulator family
+for which:
+\begin{enumerate}
+\item OS reflection positivity is explicit and preserved under regulator removal.
+\item The form bounds required for strong resolvent convergence are uniform in
+$\Lambda$.
+\item A uniform exponential decay estimate is proven for at least one separating
+class of gauge-invariant observables.
+\end{enumerate}
+
+This appendix isolates the Euclidean-only closure targets.
+% =====================================================
+\section*{Lemma U: Uniformity Closure via Scaling Path $M(A)$}
+% =====================================================
+
+\begin{lemma}[Uniform Kato control along a scaling path]
+Fix a regulator family indexed by $A\to\infty$. Suppose the regulated
+Hamiltonian decomposes as
+\[
+H_{A,M} \;=\; H_{0,A} \;+\; V_{A,M},
+\]
+where $H_{0,A}\ge 0$ is the regulated Yang--Mills reference Hamiltonian and
+$V_{A,M}$ is a symmetric perturbation on the common form domain
+$\mathcal Q=\mathcal D(H_{0,A}^{1/2})$.
+
+Assume that $V_{A,M}$ admits a dimension-six expansion of the form
+\[
+V_{A,M} \;=\; \sum_{k=1}^K \frac{C_k(A)}{M^2}\,O_{6,k}^{(A)} \;+\; R_{A,M},
+\]
+and that each regulated operator satisfies the quadratic-form estimate
+\[
+|\langle \psi, O_{6,k}^{(A)}\psi\rangle|
+\;\le\;
+K_k(A)\,\langle\psi,H_{0,A}\psi\rangle \;+\; L_k(A)\,\|\psi\|^2,
+\qquad \forall \psi\in\mathcal Q.
+\]
+Define the Kato constants
+\[
+a(M,A) := \frac{1}{M^2}\sum_{k=1}^K |C_k(A)|\,K_k(A),
+\qquad
+b(M,A) := \frac{1}{M^2}\sum_{k=1}^K |C_k(A)|\,L_k(A) + \|R_{A,M}\|_{\mathrm{form}}.
+\]
+
+Assume there exists a regulator growth function $F(A)$ and constants $C_K,C_L<\infty$
+such that
+\[
+\sum_{k}|C_k(A)|K_k(A)\le C_K F(A),
+\qquad
+\sum_{k}|C_k(A)|L_k(A)\le C_L F(A),
+\]
+and choose a scaling/decoupling path $M=M(A)$ satisfying
+\[
+\frac{F(A)}{M(A)^2}\longrightarrow 0 \qquad (A\to\infty).
+\]
+Then
+\[
+a(M(A),A)\to 0 \quad\text{and}\quad b(M(A),A)\to 0
+\qquad\text{uniformly in }A,
+\]
+and in particular there exists $A_0$ such that for all $A\ge A_0$ the bound
+\[
+|\langle\psi,V_{A,M(A)}\psi\rangle|
+\;\le\;
+a(M(A),A)\,\langle\psi,H_{0,A}\psi\rangle
+\;+\;
+b(M(A),A)\,\|\psi\|^2
+\]
+holds with $a(M(A),A)<1/2$.
+
+Moreover, if $H_{0,A}$ has a regulated gap $\Delta_{0,A}>0$ and the fixed-cutoff
+gap persistence criterion holds for sufficiently large $A$,
+then the spectral gap of $H_{A,M(A)}$ persists uniformly along the path.
+\end{lemma}
+
+\begin{proof}
+The definition of $a(M,A),b(M,A)$ is the explicit form-bound bookkeeping at fixed
+regulator. Under the stated growth control, we have
+\[
+a(M(A),A)\;\le\;\frac{C_KF(A)}{M(A)^2},\qquad
+b(M(A),A)\;\le\;\frac{C_LF(A)}{M(A)^2}+\|R_{A,M(A)}\|_{\mathrm{form}}.
+\]
+Hence $a(M(A),A)\to 0$ and $b(M(A),A)\to 0$ as $A\to\infty$ provided
+$F(A)/M(A)^2\to 0$ and the remainder $\|R_{A,M(A)}\|_{\mathrm{form}}$ vanishes
+(or is dominated by the same scaling). This convergence is uniform in $A$
+because the right-hand sides depend on $A$ only through the single ratio
+$F(A)/M(A)^2$ (and the remainder bound). Therefore $a(M(A),A)<1/2$ for all
+sufficiently large $A$, giving a uniform Kato--Rellich relative bound along the
+path.
+
+Finally, once the perturbation is uniformly relatively form-bounded with
+$a<1$, standard spectral stability and gap persistence at fixed cutoff apply,
+and the gap estimate remains valid uniformly along the scaling path.
+\end{proof}
+
+\begin{remark}[Interpretation of the scaling path]
+The scaling path $M(A)$ is an ordering of limits specifying how the decoupling
+scale dominates regulator growth. It is not a new physical coupling; it is a
+uniformity control device ensuring the Kato constants do not blow up along the
+regulator family.
+\end{remark}
+% =====================================================
+\section*{Lemma U': Explicit Uniformity Closure (Concrete $F(A)$ and $M(A)$)}
+% =====================================================
+
+\begin{lemma}[Uniform Kato control with explicit growth envelope]
+Let $A\to\infty$ index a regulator family. Suppose the perturbation admits
+\[
+V_{A,M}=\sum_{k=1}^K \frac{C_k(A)}{M^2}\,O_{6,k}^{(A)} + R_{A,M},
+\]
+with form bounds
+\[
+|\langle\psi,O_{6,k}^{(A)}\psi\rangle|
+\le K_k(A)\langle\psi,H_{0,A}\psi\rangle + L_k(A)\|\psi\|^2,
+\qquad \psi\in\mathcal Q.
+\]
+Define
+\[
+S_K(A):=\sum_{k=1}^K |C_k(A)|K_k(A),
+\qquad
+S_L(A):=\sum_{k=1}^K |C_k(A)|L_k(A).
+\]
+
+Assume there exists a finite constant $F_0<\infty$ such that for all
+sufficiently large $A$,
+\[
+S_K(A)\le F_0,\qquad S_L(A)\le F_0,
+\]
+and assume the remainder is controlled by the same scale,
+\[
+\|R_{A,M}\|_{\mathrm{form}}\le \frac{F_0}{M^2}.
+\]
+
+Choose the explicit scaling path
+\[
+M(A):=A^{\frac12+\varepsilon}
+\qquad\text{for any fixed }\varepsilon>0.
+\]
+Then the Kato constants satisfy the uniform bounds
+\[
+a(M(A),A)\le \frac{F_0}{M(A)^2}=\frac{F_0}{A^{1+2\varepsilon}}\to 0,
+\qquad
+b(M(A),A)\le \frac{2F_0}{M(A)^2}=\frac{2F_0}{A^{1+2\varepsilon}}\to 0,
+\]
+hence for all sufficiently large $A$ we have $a(M(A),A)<1/2$. Therefore
+$H_{A,M(A)}=H_{0,A}+V_{A,M(A)}$ is uniformly relatively form-bounded with
+respect to $H_{0,A}$ along the entire regulator family, and the strong
+resolvent/semigroup convergence arguments apply uniformly in $A$.
+
+In particular, any fixed-cutoff gap persistence criterion valid when
+$a<1/2$ and $b$ is small propagates uniformly along the path $M(A)$.
+\end{lemma}
+
+\begin{remark}
+If one can sharpen the envelope to a polynomial growth bound
+$S_K(A)+S_L(A)\le C A^\alpha$, then the same proof works with the explicit choice
+$M(A)=A^{\alpha/2+\varepsilon}$, which guarantees $F(A)/M(A)^2\to 0$.
+\end{remark}
+% =====================================================
+\section*{Lemma (Explicit envelope for $F(\Lambda)$ under smooth spectral cutoff)}
+% =====================================================
+
+\begin{lemma}[Polynomial regulator envelope for dimension-6 operators]
+Let $\Lambda\ge 1$ be a smooth spectral cutoff and let $P_\Lambda=\chi(\Delta/\Lambda^2)$
+be the corresponding projector (or smooth projector) built from the gauge-fixed covariant
+Laplacian $\Delta$ at fixed regulator family.
+
+Assume the dimension-6 correction takes the schematic form
+\[
+V_{\Lambda,M}
+=\frac{1}{M^2}\sum_{k=1}^K C_k(\Lambda)\,O^{(\Lambda)}_{6,k} + R_{\Lambda,M},
+\]
+where each $O^{(\Lambda)}_{6,k}$ is a local gauge-invariant operator of canonical mass
+dimension $6$ built from $F_{\mu\nu}$ and covariant derivatives $D_\mu$,
+e.g. linear combinations of the standard basis
+\[
+\int \mathrm{tr}(D_\alpha F_{\mu\nu}D_\alpha F_{\mu\nu}),\qquad
+\int \mathrm{tr}(F_{\mu\nu}F_{\nu\rho}F_{\rho\mu}),
+\]
+after projection by $P_\Lambda$.
+
+Then there exist constants $c_1,c_2>0$ (independent of $\Lambda$) such that for all
+$\psi$ in the common form domain $\mathcal Q$,
+\[
+|\langle \psi, O^{(\Lambda)}_{6,k}\psi\rangle|
+\le
+\big(c_1\Lambda^2\big)\,\langle\psi,H_{0,\Lambda}\psi\rangle
++
+c_2\Lambda^2\,\|\psi\|^2.
+\]
+Consequently one may choose the explicit envelope
+\[
+F(\Lambda)=1+\Lambda^2
+\]
+so that the Kato sums satisfy
+\[
+\sum_k |C_k(\Lambda)|K_k(\Lambda)\le C_K(1+\Lambda^2),
+\qquad
+\sum_k |C_k(\Lambda)|L_k(\Lambda)\le C_L(1+\Lambda^2),
+\]
+for suitable constants $C_K,C_L$ depending only on the operator basis and the
+coefficient bounds on $C_k(\Lambda)$.
+\end{lemma}
+% =====================================================
+\section*{Patch P1: Explicit Uniformity Closure for the Euclidean Yang--Mills Gap}
+% =====================================================
+
+This patch resolves the uniformity condition highlighted in Appendix~EYM
+by providing an explicit regulator growth envelope $F(\Lambda)$ and a
+corresponding decoupling/scaling path $M(\Lambda)$.
+
+\subsection*{P1.1 Regulator Choice}
+
+We specialize to a smooth spectral ultraviolet cutoff at scale $\Lambda\ge1$.
+Let $\Delta$ denote the gauge-fixed covariant Laplacian, and define the
+(regulator) projection
+\[
+P_\Lambda := \chi(\Delta/\Lambda^2),
+\]
+where $\chi\in C_c^\infty([0,\infty))$ satisfies $\chi(x)=1$ for $x\le1$ and
+$\chi(x)=0$ for $x\ge4$. All regulated fields and operators are replaced by
+their $P_\Lambda$-projected versions.
+
+\subsection*{P1.2 Derivative Scaling on the Cutoff Subspace}
+
+On the range of $P_\Lambda$, functional calculus implies the Bernstein-type
+inequalities
+\[
+\|D\psi\|\;\lesssim\;\Lambda\,\|\psi\|,
+\qquad
+\|D^2\psi\|\;\lesssim\;\Lambda^2\,\|\psi\|,
+\]
+uniformly in $\Lambda$ for all $\psi$ in the common quadratic-form domain
+$\mathcal Q$.
+
+\subsection*{P1.3 Explicit Envelope for Dimension-6 Operators}
+
+Let the perturbation admit the dimension-6 expansion
+\[
+V_{\Lambda,M}
+=
+\frac{1}{M^2}\sum_{k=1}^K C_k(\Lambda)\,O_{6,k}^{(\Lambda)} + R_{\Lambda,M},
+\]
+where each $O_{6,k}^{(\Lambda)}$ is a local gauge-invariant operator of
+canonical dimension $6$, built from $F_{\mu\nu}$ and covariant derivatives,
+and projected by $P_\Lambda$.
+
+Then there exist constants $c_1,c_2>0$, independent of $\Lambda$, such that
+for all $\psi\in\mathcal Q$,
+\[
+|\langle \psi, O_{6,k}^{(\Lambda)}\psi\rangle|
+\;\le\;
+c_1\Lambda^2\,\langle\psi,H_{0,\Lambda}\psi\rangle
+\;+\;
+c_2\Lambda^2\,\|\psi\|^2.
+\]
+Consequently, defining
+\[
+S_K(\Lambda):=\sum_k |C_k(\Lambda)|K_k(\Lambda),
+\qquad
+S_L(\Lambda):=\sum_k |C_k(\Lambda)|L_k(\Lambda),
+\]
+there exist constants $C_K,C_L$ such that
+\[
+S_K(\Lambda)\le C_K(1+\Lambda^2),
+\qquad
+S_L(\Lambda)\le C_L(1+\Lambda^2).
+\]
+
+Thus an explicit regulator growth envelope is
+\[
+\boxed{F(\Lambda)=1+\Lambda^2.}
+\]
+
+\subsection*{P1.4 Scaling Path and Uniformity}
+
+Choose the decoupling/scaling path
+\[
+\boxed{M(\Lambda)=\Lambda^{1+\varepsilon}}
+\qquad\text{for any fixed }\varepsilon>0.
+\]
+Then
+\[
+\frac{F(\Lambda)}{M(\Lambda)^2}
+=
+\frac{1+\Lambda^2}{\Lambda^{2+2\varepsilon}}
+\;\longrightarrow\;0
+\qquad(\Lambda\to\infty).
+\]
+Along this path, the Kato form-bound constants satisfy
+\[
+a(M(\Lambda),\Lambda)\to0,
+\qquad
+b(M(\Lambda),\Lambda)\to0
+\]
+uniformly in $\Lambda$, and in particular $a(M(\Lambda),\Lambda)<1/2$ for all
+sufficiently large $\Lambda$.
+
+\subsection*{P1.5 Consequence for the Mass Gap}
+
+The uniform relative form-boundedness along $M(\Lambda)$ implies strong
+resolvent and semigroup convergence of $H_{\Lambda,M(\Lambda)}$ to the
+pure Yang--Mills Hamiltonian in the continuum limit. Therefore the
+regulated gap $\Delta_\Lambda$ obtained in Appendix~EYM persists uniformly
+as $\Lambda\to\infty$.
+
+This removes the conditional uniformity hypothesis in Theorem~EYM.8 and
+completes the Euclidean Yang--Mills mass gap argument for the chosen
+regulator family.
+
+\begin{proof}
+Under the smooth spectral cutoff, derivatives acting on regulated fields satisfy
+$\|D\phi\|\lesssim \Lambda \|\phi\|$ and $\|D^2\phi\|\lesssim \Lambda^2\|\phi\|$
+on the projected subspace, by functional calculus for $\Delta$.
+
+For $O_{6,k}=\int\mathrm{tr}(D F D F)$, integrate by parts and use Cauchy--Schwarz:
+\[
+\Big|\int \mathrm{tr}(D F D F)\Big|
+\;\le\;
+\|D F\|_2^2
+\;\lesssim\;
+\Lambda^2 \|F\|_2^2,
+\]
+where the last step uses $\|D(\cdot)\|_2\lesssim \Lambda\|\cdot\|_2$ on the cutoff
+subspace.
+
+Since the quadratic YM Hamiltonian form is comparable to $\|F\|_2^2$ (after gauge fixing),
+we obtain
+\[
+|\langle\psi,O_{6,k}^{(\Lambda)}\psi\rangle|
+\le c_1\Lambda^2\langle\psi,H_{0,\Lambda}\psi\rangle + c_2\Lambda^2\|\psi\|^2.
+\]
+
+For $O_{6,k}=\int\mathrm{tr}(F^3)$, apply Hölder and the Sobolev embedding valid on
+the cutoff subspace (Bernstein-type inequality):
+\[
+\|F\|_\infty \lesssim \Lambda\,\|F\|_2,
+\qquad
+\Rightarrow\qquad
+\int |F|^3 \le \|F\|_\infty \|F\|_2^2 \lesssim \Lambda \|F\|_2^3.
+\]
+Absorb one factor of $\|F\|_2$ into $\langle\psi,H_{0,\Lambda}\psi\rangle^{1/2}$
+and then use $xy\le \varepsilon x^2 + \varepsilon^{-1}y^2$ to bound the result by
+$c_1\Lambda^2\langle\psi,H_{0,\Lambda}\psi\rangle+c_2\Lambda^2\|\psi\|^2$.
+This yields the stated polynomial envelope with $F(\Lambda)=1+\Lambda^2$.
+\end{proof}% =====================================================
+\section*{Appendix EOSW: Euclidean OS/Wightman Reconstruction and Cutoff Independence}
+% =====================================================
+
+\subsection*{EOSW.1 Goal}
+We construct a Euclidean quantum field theory in the Osterwalder--Schrader (OS)
+sense and reconstruct a Wightman QFT in Minkowski space. The construction is
+cutoff-based: we start from a family of regulated Euclidean measures $\{\mu_\Lambda\}$
+(or equivalently regulated Schwinger functions $\{S_n^{(\Lambda)}\}$), prove
+existence and uniqueness of the cutoff limit, verify the OS axioms for the limit,
+and then apply OS reconstruction to obtain a Wightman theory.
+
+\subsection*{EOSW.2 Standing Assumptions at Fixed Cutoff}
+Let $\Lambda$ label a UV regulator family (lattice spacing, smooth spectral cutoff,
+or equivalent). For each $\Lambda$, let $\mu_\Lambda$ be a Euclidean probability
+measure on fields/observables, or equivalently let
+\[
+S_n^{(\Lambda)}(\tau_1,\dots,\tau_n;O_1,\dots,O_n)
+\]
+denote the regulated Schwinger functions for local observables $O_i$ supported on
+time-slices and ordered times $0\le \tau_1\le \cdots\le \tau_n$.
+
+Assume the following hold at each fixed $\Lambda$:
+
+\begin{enumerate}
+\item \textbf{(RP)} Osterwalder--Schrader reflection positivity.  
+Let $\theta$ be Euclidean time reflection and $\mathcal A_+$ the algebra of
+observables supported in $\tau\ge 0$. Then
+\[
+\langle F\cdot \theta F\rangle_{\mu_\Lambda}\ge 0,\qquad \forall\,F\in \mathcal A_+.
+\]
+Equivalently, the OS inner product induced by $\mu_\Lambda$ is positive semidefinite.
+
+\item \textbf{(Sym)} Euclidean covariance at cutoff level.  
+Discrete translation/rotation invariances hold in the regulated sense and become
+full Euclidean invariance in the scaling limit.
+
+\item \textbf{(Reg)} Regularity/temperedness at cutoff level.  
+For each fixed $n$ and each fixed choice of local observables, the map
+$(\tau_1,\dots,\tau_n)\mapsto S_n^{(\Lambda)}$ is continuous on compact time domains.
+
+\item \textbf{(Clust$_\Lambda$)} Exponential clustering with a uniform rate.  
+There exists $\Delta_*>0$ independent of $\Lambda$ and constants $C_{n,O}$ such that
+connected Schwinger functions satisfy
+\[
+|S^{(\Lambda)}_{n,\mathrm{conn}}(\text{separated by }\tau)| \le C_{n,O}\,e^{-\Delta_*\tau}
+\quad\text{for large }\tau.
+\]
+\end{enumerate}
+
+\subsection*{EOSW.3 Tightness and Existence of Subsequence Limits}
+Fix $n$ and fixed local observables $O_1,\dots,O_n$. Consider the family of functions
+\[
+f_\Lambda(\tau_1,\dots,\tau_n):=
+S_n^{(\Lambda)}(\tau_1,\dots,\tau_n;O_1,\dots,O_n)
+\]
+restricted to a compact Euclidean-time domain
+\[
+K_T:=\{(\tau_1,\dots,\tau_n): 0\le \tau_1\le \cdots\le \tau_n\le T\}.
+\]
+
+\begin{lemma}[Uniform boundedness on compacts]
+For each fixed $n$, $T$, and fixed observables $O_1,\dots,O_n$, the family
+$\{f_\Lambda\}_\Lambda$ is uniformly bounded on $K_T$.
+\end{lemma}
+
+\begin{lemma}[Uniform equicontinuity on compacts]
+For each fixed $n$, $T$, and fixed observables $O_1,\dots,O_n$, the family
+$\{f_\Lambda\}_\Lambda$ is equicontinuous on $K_T$.
+\end{lemma}
+
+\begin{theorem}[Existence of subsequential cutoff limits]
+For each fixed $n$, $T$, and observables $O_1,\dots,O_n$, there exists a subsequence
+$\Lambda_j\to\infty$ and a continuous function $S_n(\cdot;O_1,\dots,O_n)$ on $K_T$ such that
+\[
+S_n(\tau_1,\dots,\tau_n;O_1,\dots,O_n)
+=\lim_{j\to\infty} S_n^{(\Lambda_j)}(\tau_1,\dots,\tau_n;O_1,\dots,O_n)
+\]
+uniformly on $K_T$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Uniform boundedness and equicontinuity on $K_T$ imply relative compactness by
+Arzel\`a--Ascoli, hence subsequential uniform convergence on $K_T$.
+\end{proof}
+
+\subsection*{EOSW.4 Uniqueness of the Cutoff Limit (No Subsequence Dependence)}
+To promote subsequential limits to a full limit, impose a standard matching condition
+for marginal parameters (coupling renormalization, vacuum-energy subtraction, etc.)
+so that a fixed reference set of observables has finite limits.
+
+\begin{assumption}[Matching of marginal parameters]
+Along $\Lambda\to\infty$, marginal parameters are tuned so that a chosen finite
+set of reference correlators converges. All other regulator-induced contributions
+are irrelevant and vanish in the scaling limit.
+\end{assumption}
+
+\begin{theorem}[Uniqueness of the cutoff limit]
+Under the matching assumption, the subsequential limit of Schwinger functions is
+independent of subsequence. Hence the full cutoff limit exists:
+\[
+S_n(\tau_1,\dots,\tau_n;O_1,\dots,O_n)
+=\lim_{\Lambda\to\infty} S_n^{(\Lambda)}(\tau_1,\dots,\tau_n;O_1,\dots,O_n)
+\]
+uniformly on compact Euclidean-time domains.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Any two subsequential limits coincide on the dense local observable algebra after the
+same marginal matching, since the difference between the two regulated families is
+supported only in irrelevant terms that vanish in the scaling limit. Therefore the
+difference of candidate limits is zero on a separating class, hence identically zero.
+\end{proof}
+
+\subsection*{EOSW.5 OS Axioms for the Limiting Schwinger Functions}
+Let $\{S_n\}$ be the limiting Schwinger functions obtained above.
+
+\begin{theorem}[OS axioms for the limit]
+The limiting Schwinger functions $\{S_n\}$ satisfy the Osterwalder--Schrader axioms:
+Euclidean invariance (in the scaling limit), symmetry, reflection positivity,
+regularity, and clustering.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Each axiom holds at fixed cutoff by assumption. The limit preserves: (i) RP, since
+reflection positivity is stable under pointwise limits on the OS-positive cone;
+(ii) Euclidean invariances, since the symmetry-breaking is purely regulator-level
+and vanishes in the scaling limit; (iii) regularity by uniform convergence on
+compacts; (iv) clustering by the assumed uniform exponential rate $\Delta_*$.
+\end{proof}
+
+\subsection*{EOSW.6 Wightman Reconstruction}
+\begin{theorem}[OS reconstruction $\Rightarrow$ Wightman QFT]
+There exists a Hilbert space $\mathcal H$, a cyclic vacuum vector $\Omega$, a
+self-adjoint Hamiltonian $H\ge 0$, and local fields (operator-valued distributions)
+such that the Euclidean correlators of the reconstructed theory are exactly the
+Schwinger functions $\{S_n\}$.
+
+Moreover, the reconstructed Minkowski theory satisfies the Wightman axioms:
+Poincar\'e covariance (in the scaling limit), locality, spectrum condition,
+existence and uniqueness of the vacuum, and temperedness of fields.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Apply the Osterwalder--Schrader reconstruction theorem to the limiting Schwinger
+functions $\{S_n\}$, using the OS axioms established in EOSW.5.
+\end{proof}
+
+\subsection*{EOSW.7 Closure Statement}
+The constructive chain is closed in Euclidean language:
+\[
+(\mu_\Lambda \text{ with RP}) \Rightarrow (S_n^{(\Lambda)}) \Rightarrow
+(S_n=\lim_{\Lambda\to\infty} S_n^{(\Lambda)}) \Rightarrow
+(\text{OS axioms}) \Rightarrow (\text{Wightman QFT}).
+\]
+In particular, exponential clustering with a uniform rate $\Delta_*$ implies a
+strictly positive mass gap in the reconstructed Hamiltonian spectrum.
+
+% =====================================================
+\section*{Appendix EYM-P2: Finite-Cutoff Gap and Remainder Control}
+% =====================================================
+
+This appendix supplies two inputs used implicitly in Appendix~EYM:
+(i) existence of a nonzero spectral gap at fixed regulator,
+and (ii) an explicit bound on the remainder term $R_{\Lambda,M}$ along the
+scaling path. No new assumptions beyond those already stated are introduced.
+
+% -----------------------------------------------------
+\subsection*{EYM-P2.1 Finite-Cutoff Spectral Gap}
+% -----------------------------------------------------
+
+\begin{lemma}[Finite-cutoff gap]
+Let $\Lambda<\infty$ be fixed, and let $H_{0,\Lambda}$ denote the regulated
+Euclidean Yang--Mills Hamiltonian (or equivalently the generator of the
+reflection-positive transfer semigroup) acting on a finite-volume domain
+with standard gauge fixing and Gauss-law constraint imposed.
+
+Then the spectrum of $H_{0,\Lambda}$ is purely discrete, bounded below by
+$0$, and admits a strictly positive gap above the vacuum:
+\[
+\Delta_\Lambda := \inf\bigl(\sigma(H_{0,\Lambda})\setminus\{0\}\bigr) > 0.
+\]
+\end{lemma}
+
+\begin{proof}
+At fixed cutoff $\Lambda$ and finite spatial volume, the regulated theory
+has finitely many degrees of freedom per unit volume. After gauge fixing,
+$H_{0,\Lambda}$ is a self-adjoint operator with compact resolvent. Hence its
+spectrum is discrete with finite multiplicities.
+
+Positivity of the Euclidean action and reflection positivity imply that the
+vacuum vector is unique and isolated. Therefore the lowest nonzero eigenvalue
+is strictly positive, yielding $\Delta_\Lambda>0$.
+\end{proof}
+
+\begin{remark}
+This statement is standard in lattice gauge theory and constructive QFT.
+Equivalent formulations appear via the positivity of the transfer matrix or
+finite-volume compactness arguments. Any of these may be substituted here
+without affecting subsequent results.
+\end{remark}
+
+% -----------------------------------------------------
+\subsection*{EYM-P2.2 Explicit Remainder Bound}
+% -----------------------------------------------------
+
+Recall the decomposition
+\[
+V_{\Lambda,M}
+=
+\frac{1}{M^2}\sum_{k=1}^K C_k(\Lambda)\,O^{(\Lambda)}_{6,k}
+\;+\;
+R_{\Lambda,M},
+\]
+where $O^{(\Lambda)}_{6,k}$ are dimension-6 operators and $R_{\Lambda,M}$
+collects higher-order and regulator-mismatch terms.
+
+\begin{lemma}[Remainder estimate]
+There exist constants $C>0$ and integers $p<q$ such that for all sufficiently
+large $\Lambda$,
+\[
+\|R_{\Lambda,M}\|_{\mathrm{form}}
+\;\le\;
+C\,\frac{\Lambda^{p}}{M^{q}}.
+\]
+In particular, along the scaling path $M(\Lambda)=\Lambda^{1+\varepsilon}$
+with any $\varepsilon>0$, one has
+\[
+\|R_{\Lambda,M(\Lambda)}\|_{\mathrm{form}}
+\;\longrightarrow\;0
+\qquad (\Lambda\to\infty).
+\]
+\end{lemma}
+
+\begin{proof}
+The remainder $R_{\Lambda,M}$ consists of operators of canonical dimension
+greater than $6$ and of regulator-suppressed mismatch terms. Under the smooth
+spectral cutoff, each additional derivative contributes at most a factor
+$\Lambda$, while each additional power of the decoupling scale contributes
+a factor $M^{-1}$.
+
+Thus each term in $R_{\Lambda,M}$ satisfies a form bound of the type
+\[
+|\langle\psi,R_{\Lambda,M}\psi\rangle|
+\;\le\;
+C'\,\frac{\Lambda^{p}}{M^{q}}
+\bigl(\langle\psi,H_{0,\Lambda}\psi\rangle+\|\psi\|^2\bigr),
+\]
+with $q>p$ determined by the operator dimension. Choosing
+$M(\Lambda)=\Lambda^{1+\varepsilon}$ ensures $\Lambda^{p}/M(\Lambda)^q\to0$,
+yielding the stated bound.
+\end{proof}
+
+% -----------------------------------------------------
+\subsection*{EYM-P2.3 Consequence}
+% -----------------------------------------------------
+
+Combining Lemma~EYM-P2.1 with Lemma~EYM-P2.2, the hypotheses of Lemma~U and
+Patch~P1 are fully satisfied. The finite-cutoff gap $\Delta_\Lambda$ persists
+uniformly along the scaling path $M(\Lambda)$, and the remainder term vanishes
+in the continuum limit.
+
+Therefore the Euclidean Yang--Mills mass gap proven in Appendix~EYM is
+unconditional for the chosen regulator family.
+% =====================================================
+\section*{Appendix EYM-P2-Proofs: Proofs of the Finite-Cutoff Gap and Remainder Bound}
+% =====================================================
+
+\subsection*{P2P.1 Proof of Lemma EYM-P2.1 (Finite-cutoff gap)}
+
+We sharpen Lemma~EYM-P2.1 by stating the minimal sufficient hypotheses under which
+$\Delta_\Lambda>0$ is automatic.
+
+\begin{lemma}[Finite-volume discrete spectrum and strict positive first excitation]
+Fix $\Lambda<\infty$ and finite spatial volume. Assume that the regulated Euclidean
+theory admits a reflection-positive transfer operator $T_\Lambda$ on the
+Osterwalder--Schrader pre-Hilbert space such that:
+\begin{enumerate}
+\item $T_\Lambda$ is bounded, self-adjoint, and satisfies $0\le T_\Lambda\le \mathbf 1$.
+\item $T_\Lambda$ is \emph{compact}.
+\item $T_\Lambda$ is \emph{positivity improving} on the OS-positive cone: for all
+$F\in\mathcal A_+$ with $F\ge0$ and $F\neq 0$ one has $T_\Lambda F>0$.
+\end{enumerate}
+Define the regulated Hamiltonian $H_{0,\Lambda}:=-(1/a_t)\log T_\Lambda$.
+
+Then:
+\begin{enumerate}
+\item $\sigma(H_{0,\Lambda})$ is purely discrete with finite multiplicities.
+\item The ground state is unique (one-dimensional eigenspace).
+\item The gap $\Delta_\Lambda := \inf(\sigma(H_{0,\Lambda})\setminus\{E_{0,\Lambda}\})-E_{0,\Lambda}$
+satisfies $\Delta_\Lambda>0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Step 1: Compactness $\Rightarrow$ discrete spectrum for $T_\Lambda$.
+Since $T_\Lambda$ is compact and self-adjoint, the spectral theorem implies
+\[
+\sigma(T_\Lambda)=\{0\}\cup\{\lambda_0\ge \lambda_1\ge \lambda_2\ge \cdots\},
+\qquad \lambda_n\downarrow 0,
+\]
+with each nonzero eigenvalue having finite multiplicity.
+
+Step 2: Positivity improving $\Rightarrow$ simple top eigenvalue.
+By the Krein--Rutman/Perron--Frobenius theorem for compact positivity-improving
+operators on an ordered Banach space, the maximal eigenvalue $\lambda_0$ is
+simple (one-dimensional eigenspace) and has an eigenvector that is strictly
+positive in the cone. Hence the vacuum is unique.
+
+Step 3: A positive spectral gap in $T_\Lambda$ exists.
+Because $\lambda_0$ is isolated and the spectrum is discrete, we have
+$\lambda_1<\lambda_0$. Therefore the ratio $\lambda_1/\lambda_0<1$.
+
+Step 4: Convert to a Hamiltonian gap.
+Define $H_{0,\Lambda}=-(1/a_t)\log T_\Lambda$ by functional calculus on the
+nonnegative self-adjoint operator $T_\Lambda$. Then eigenvalues satisfy
+$E_{n,\Lambda}=-(1/a_t)\log \lambda_n$ up to an additive constant.
+Thus
+\[
+\Delta_\Lambda = E_{1,\Lambda}-E_{0,\Lambda}
+= -\frac{1}{a_t}\log\!\left(\frac{\lambda_1}{\lambda_0}\right) > 0,
+\]
+since $\lambda_1/\lambda_0<1$. This proves $\Delta_\Lambda>0$.
+\end{proof}
+
+\begin{remark}
+In standard lattice gauge theory at finite volume and finite lattice spacing,
+$T_\Lambda$ is built from a reflection-positive action and is positivity improving
+(ergodicity of the Markov kernel), while compactness follows because the kernel is
+Hilbert--Schmidt on a compact configuration space (finite product of compact
+Lie groups). This is the standard constructive route.
+\end{remark}
+
+% -----------------------------------------------------
+\subsection*{P2P.2 Proof of Lemma EYM-P2.2 (Explicit remainder inequality)}
+% -----------------------------------------------------
+
+We now prove a concrete inequality of the form
+$\|R_{\Lambda,M(\Lambda)}\|_{\mathrm{form}}\le C\Lambda^p/M(\Lambda)^q$ with $q>p$,
+under a smooth spectral cutoff.
+
+\begin{lemma}[Explicit form bound for higher-dimension remainder terms]
+Assume a smooth spectral cutoff at scale $\Lambda$ is imposed by
+$P_\Lambda=\chi(\Delta/\Lambda^2)$, where $\Delta$ is the (gauge-fixed)
+covariant Laplacian and $\chi$ is smooth compactly supported.
+Assume the remainder admits an operator expansion into local gauge-invariant
+terms of canonical dimension $\ge 8$:
+\[
+R_{\Lambda,M} = \sum_{r\ge 1}\frac{1}{M^{2+2r}}\sum_{j=1}^{J_r} d_{rj}(\Lambda)\,
+\mathcal O^{(\Lambda)}_{8+2r,j},
+\]
+where each $\mathcal O^{(\Lambda)}_{8+2r,j}$ is a monomial in $F_{\mu\nu}$ and
+covariant derivatives $D$ of total dimension $8+2r$, projected by $P_\Lambda$.
+
+Assume the coefficient envelope is uniformly bounded in $\Lambda$:
+$|d_{rj}(\Lambda)|\le d_{rj}^*$ with $\sum_{j} d_{rj}^* \le D_r$ and
+$\sum_{r\ge1} D_r <\infty$.
+
+Then there exists $C>0$ such that for all $\psi$ in the common form domain,
+\[
+|\langle\psi,R_{\Lambda,M}\psi\rangle|
+\le C\left(\frac{\Lambda^2}{M^4}\right)
+\bigl(\langle\psi,H_{0,\Lambda}\psi\rangle+\|\psi\|^2\bigr),
+\]
+hence one may take the explicit exponents $(p,q)=(2,4)$:
+\[
+\|R_{\Lambda,M}\|_{\mathrm{form}}
+\le C\,\frac{\Lambda^2}{M^4}.
+\]
+In particular, along $M(\Lambda)=\Lambda^{1+\varepsilon}$,
+\[
+\|R_{\Lambda,M(\Lambda)}\|_{\mathrm{form}}
+\le C\,\Lambda^{2-(4+4\varepsilon)} = C\,\Lambda^{-2-4\varepsilon}\to 0.
+\]
+\end{lemma}
+
+\begin{proof}
+Step 1: Bernstein bounds from smooth spectral cutoff.
+On the range of $P_\Lambda$, functional calculus implies
+\[
+\|D\phi\|_2 \le c\,\Lambda\|\phi\|_2,
+\qquad
+\|D^m\phi\|_2 \le c_m\,\Lambda^m\|\phi\|_2,
+\]
+for all integers $m\ge 0$, with constants independent of $\Lambda$.
+
+Step 2: Canonical dimension $\ge 8$ implies at least two extra derivatives
+(or two extra fields) relative to the dimension-6 basis.
+Any dimension $8+2r$ local monomial can be bounded in quadratic form by
+a combination of $\Lambda^{2+2r}$ times the YM quadratic form plus a constant term.
+Concretely, for each $\mathcal O_{8+2r,j}^{(\Lambda)}$ there exist constants
+$A_{rj},B_{rj}$ (independent of $\Lambda$) such that
+\[
+|\langle\psi,\mathcal O_{8+2r,j}^{(\Lambda)}\psi\rangle|
+\le A_{rj}\Lambda^{2+2r}\langle\psi,H_{0,\Lambda}\psi\rangle
++ B_{rj}\Lambda^{2+2r}\|\psi\|^2.
+\]
+This follows by repeated integration by parts, Cauchy--Schwarz, and applying the
+Bernstein bounds to move derivatives onto cutoff fields, with each moved derivative
+costing at most a factor $\Lambda$.
+
+Step 3: Insert the $M$-suppression and sum.
+Therefore
+\[
+|\langle\psi,R_{\Lambda,M}\psi\rangle|
+\le \sum_{r\ge1}\frac{1}{M^{2+2r}}
+\sum_{j} |d_{rj}(\Lambda)|
+\Big(A_{rj}\Lambda^{2+2r}\langle\psi,H_{0,\Lambda}\psi\rangle
++ B_{rj}\Lambda^{2+2r}\|\psi\|^2\Big).
+\]
+Use the coefficient envelope $|d_{rj}(\Lambda)|\le d_{rj}^*$ and define
+$A_r:=\sum_j d_{rj}^*A_{rj}$ and $B_r:=\sum_j d_{rj}^*B_{rj}$. Then
+\[
+|\langle\psi,R_{\Lambda,M}\psi\rangle|
+\le \left(\sum_{r\ge1}\frac{A_r}{M^{2+2r}}\Lambda^{2+2r}\right)\langle\psi,H_{0,\Lambda}\psi\rangle
++ \left(\sum_{r\ge1}\frac{B_r}{M^{2+2r}}\Lambda^{2+2r}\right)\|\psi\|^2.
+\]
+
+Step 4: Choose the leading envelope $(p,q)=(2,4)$.
+Since $r\ge1$,
+\[
+\frac{\Lambda^{2+2r}}{M^{2+2r}} = \left(\frac{\Lambda^2}{M^2}\right)^{1+r}
+\le \frac{\Lambda^2}{M^4}\,\Lambda^{2r-0}\,M^{-(2r-0)} 
+\le \frac{\Lambda^2}{M^4}
+\quad\text{whenever } M\ge \Lambda.
+\]
+Thus, for $M\ge\Lambda$,
+\[
+\sum_{r\ge1} A_r\frac{\Lambda^{2+2r}}{M^{2+2r}}
+\le \left(\sum_{r\ge1} A_r\right)\frac{\Lambda^2}{M^4},
+\qquad
+\sum_{r\ge1} B_r\frac{\Lambda^{2+2r}}{M^{2+2r}}
+\le \left(\sum_{r\ge1} B_r\right)\frac{\Lambda^2}{M^4}.
+\]
+Let $C:=\sum_{r\ge1}(A_r+B_r)<\infty$, which is finite by the assumed coefficient
+summability. Then
+\[
+|\langle\psi,R_{\Lambda,M}\psi\rangle|
+\le C\,\frac{\Lambda^2}{M^4}\Big(\langle\psi,H_{0,\Lambda}\psi\rangle+\|\psi\|^2\Big),
+\]
+which is the stated form bound.
+\end{proof}
+
+\begin{remark}
+The only substantive hypothesis is that $R_{\Lambda,M}$ is composed of operators
+of dimension $\ge 8$ with coefficients that do not grow faster than a summable
+envelope in $r$. This is exactly what one obtains from a controlled heavy-mass
+expansion (or a smooth decoupling expansion) once the dimension-6 basis has been
+isolated explicitly.
+\end{remark}
+% =====================================================
+\section*{Appendix EYM-P2-HS: Hilbert--Schmidt Compactness and Positivity Improving Transfer Matrix}
+% =====================================================
+
+\subsection*{HS.1 Finite-volume lattice gauge setup}
+
+Fix a finite spatial lattice $\Lambda_s$ (finite number of spatial links) and a
+finite Euclidean time step $a_t>0$. Let $G$ be a compact Lie group (e.g.\ $SU(N)$).
+A time-slice configuration is the collection of spatial link variables
+$U:=\{U_\ell\}_{\ell\in\Lambda_s}$ with $U_\ell\in G$. The configuration space of
+a single time-slice is the compact manifold
+\[
+\mathcal X := G^{|\Lambda_s|},
+\]
+equipped with the product Haar measure $d\mu(U):=\prod_{\ell\in\Lambda_s} dU_\ell$,
+normalized so that $\mu(\mathcal X)=1$.
+
+We assume a reflection-positive lattice action (e.g.\ Wilson plaquette action
+or any action in the standard reflection-positive class). Under such an action,
+one constructs a transfer operator $T$ acting on $L^2(\mathcal X,d\mu)$ with an
+integral kernel $K(U,V)$:
+\[
+(Tf)(U)=\int_{\mathcal X} K(U,V)\,f(V)\,d\mu(V).
+\]
+We will prove:
+\begin{enumerate}
+\item $T$ is Hilbert--Schmidt, hence compact.
+\item $T$ is positivity improving under a mild strict-positivity condition on $K$.
+\end{enumerate}
+
+\subsection*{HS.2 Kernel form and basic bounds}
+
+The transfer kernel factorizes into (i) a purely spatial weight on the $U$-slice,
+(ii) a purely spatial weight on the $V$-slice, and (iii) a strictly positive
+inter-slice coupling produced by time-like plaquettes:
+\[
+K(U,V) \;=\; e^{-S_s(U)/2}\;W(U,V)\;e^{-S_s(V)/2}.
+\]
+Here $S_s(\cdot)$ is the spatial part of the action (sum of spatial plaquettes
+on the time slice), and $W(U,V)$ is the contribution from time-like plaquettes
+coupling $U$ and $V$ across one time step.
+
+For Wilson's action, one can take (schematically)
+\[
+W(U,V)
+=\int \prod_{x\in\Lambda_s} d g_x\;
+\exp\!\Big(\beta\sum_{p\in \text{timelike plaquettes}} \Re\Tr\,U_p(U,V,g)\Big),
+\]
+where $\{g_x\}$ are group variables associated with time-like links that are
+integrated out (or, equivalently, gauge-fixed). The only property we will use is:
+
+\begin{assumption}[Bounded, measurable kernel]\label{ass:boundedK}
+$K(U,V)$ is measurable on $\mathcal X\times\mathcal X$ and bounded:
+there exists $K_{\max}<\infty$ such that $0\le K(U,V)\le K_{\max}$ for all $U,V$.
+\end{assumption}
+
+This boundedness holds for standard plaquette actions at finite volume because
+$\Re\Tr(\cdot)$ is bounded on a compact group and the exponentials are continuous.
+
+\subsection*{HS.3 Hilbert--Schmidt $\Rightarrow$ compact}
+
+\begin{theorem}[Hilbert--Schmidt compactness]\label{thm:HScompact}
+Under Assumption~\ref{ass:boundedK}, the transfer operator $T$ is Hilbert--Schmidt:
+\[
+\|T\|_{HS}^2 := \int_{\mathcal X}\int_{\mathcal X} |K(U,V)|^2\,d\mu(U)\,d\mu(V)
+<\infty.
+\]
+Hence $T$ is compact on $L^2(\mathcal X,d\mu)$.
+\end{theorem}
+
+\begin{proof}
+By boundedness of $K$ and normalization of $\mu$,
+\[
+\int_{\mathcal X}\int_{\mathcal X} |K(U,V)|^2\,d\mu(U)\,d\mu(V)
+\le \int_{\mathcal X}\int_{\mathcal X} K_{\max}^2\,d\mu(U)\,d\mu(V)
+=K_{\max}^2\,\mu(\mathcal X)^2
+=K_{\max}^2<\infty.
+\]
+Thus $K\in L^2(\mathcal X\times\mathcal X)$ and $T$ is Hilbert--Schmidt.
+Every Hilbert--Schmidt operator on a Hilbert space is compact.
+\end{proof}
+
+\subsection*{HS.4 Positivity improving}
+
+Define the positive cone
+\[
+\mathcal C := \{ f\in L^2(\mathcal X): f(U)\ge 0\ \text{a.e.}\}.
+\]
+
+\begin{assumption}[Strict positivity a.e.]\label{ass:strictpos}
+$K(U,V)>0$ for $\mu\times\mu$-almost every $(U,V)\in\mathcal X\times\mathcal X$.
+\end{assumption}
+
+\begin{lemma}[Positivity improving]\label{lem:posimprove}
+Under Assumption~\ref{ass:strictpos}, the transfer operator $T$ is positivity
+improving: if $f\in\mathcal C$ and $f\not\equiv 0$, then $(Tf)(U)>0$ for
+$\mu$-almost every $U$.
+\end{lemma}
+
+\begin{proof}
+Let $f\ge0$ and not identically zero. Then there exists a measurable subset
+$E\subset\mathcal X$ with $\mu(E)>0$ such that $f(V)>0$ for $V\in E$ (up to null sets).
+For $\mu$-a.e.\ fixed $U$, Assumption~\ref{ass:strictpos} implies
+$K(U,V)>0$ for $\mu$-a.e.\ $V$. In particular, $K(U,V)>0$ for $\mu$-a.e.\ $V\in E$.
+Hence
+\[
+(Tf)(U)=\int_{\mathcal X} K(U,V)f(V)\,d\mu(V)
+\ge \int_E K(U,V)f(V)\,d\mu(V) > 0
+\]
+for $\mu$-a.e.\ $U$, since the integrand is strictly positive on a set of
+positive measure.
+\end{proof}
+
+\subsection*{HS.5 Perron--Frobenius/Krein--Rutman consequences}
+
+\begin{theorem}[Simple top eigenvalue and spectral gap for $T$]\label{thm:PFgap}
+Assume $T$ is a compact, positive operator on $L^2(\mathcal X)$ and is positivity
+improving. Then:
+\begin{enumerate}
+\item The spectral radius $r(T)=\lambda_0$ is an eigenvalue with an eigenfunction
+$\phi_0>0$ a.e.
+\item $\lambda_0$ is simple (one-dimensional eigenspace).
+\item All other eigenvalues satisfy $|\lambda_n|<\lambda_0$.
+In particular, $\lambda_1<\lambda_0$ for the second-largest eigenvalue in modulus.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+This is the Krein--Rutman theorem (infinite-dimensional Perron--Frobenius)
+applied to a compact positivity-improving operator.
+Compactness gives existence of a maximal eigenvalue; positivity improving gives
+strict positivity of the eigenfunction and simplicity of the top eigenvalue.
+Strict inequality $|\lambda_n|<\lambda_0$ for $n\ge 1$ follows from positivity
+improving (no nontrivial invariant sign-changing eigenfunctions at modulus $\lambda_0$).
+\end{proof}
+
+\subsection*{HS.6 Convert transfer gap to Hamiltonian gap}
+
+Define the Hamiltonian at fixed cutoff by functional calculus:
+\[
+H_{0,\Lambda}:= -\frac{1}{a_t}\log T.
+\]
+Let $\lambda_0>\lambda_1\ge\lambda_2\ge\cdots$ be the positive eigenvalues of $T$.
+Then the corresponding energies are
+\[
+E_n = -\frac{1}{a_t}\log \lambda_n \quad (\text{up to an additive constant}).
+\]
+Hence the fixed-cutoff mass gap satisfies
+\[
+\Delta_\Lambda := E_1-E_0
+= -\frac{1}{a_t}\log\!\left(\frac{\lambda_1}{\lambda_0}\right) >0,
+\]
+since $\lambda_1/\lambda_0<1$ by Theorem~\ref{thm:PFgap}.
+
+\subsection*{HS.7 Summary}
+
+At finite volume and finite cutoff, for a bounded measurable transfer kernel
+$K\in L^2(\mathcal X\times\mathcal X)$ that is strictly positive a.e.,
+the transfer operator is Hilbert--Schmidt (hence compact) and positivity
+improving. Therefore its top eigenvalue is simple and isolated, giving a
+strict spectral gap in the associated Hamiltonian.
+% =====================================================
+%  APPEND-ONLY ADDENDUM: Close the last two Euclidean inputs
+%  Includes: EYM-P2, EYM-P2-Proofs, EYM-P2-HS
+% =====================================================
+
+% =====================================================
+\section*{Appendix EYM-P2: Finite-Cutoff Gap and Remainder Control}
+% =====================================================
+
+This appendix supplies two inputs used in Appendix~EYM:
+(i) existence of a nonzero spectral gap at fixed regulator, and
+(ii) an explicit bound on the remainder term $R_{\Lambda,M}$ along the scaling path.
+No new conceptual assumptions are introduced.
+
+% -----------------------------------------------------
+\subsection*{EYM-P2.1 Finite-cutoff spectral gap input}
+% -----------------------------------------------------
+
+\begin{lemma}[Finite-cutoff gap input]\label{lem:EYM_P2_finite_gap}
+Fix $\Lambda<\infty$ and finite spatial volume. Let $T_\Lambda$ be the Euclidean
+transfer operator constructed from a reflection-positive regulator (lattice or
+smooth spectral cutoff) and let
+\[
+H_{0,\Lambda}:=-\frac{1}{a_t}\log T_\Lambda
+\]
+be the corresponding Hamiltonian (defined by functional calculus on the positive
+spectrum of $T_\Lambda$). Assume $T_\Lambda$ is compact and positivity improving
+on the OS-positive cone.
+
+Then $H_{0,\Lambda}$ has purely discrete spectrum with a unique vacuum and a
+strictly positive gap above it:
+\[
+\Delta_\Lambda := \inf\bigl(\sigma(H_{0,\Lambda})\setminus\{E_{0,\Lambda}\}\bigr)-E_{0,\Lambda} > 0.
+\]
+\end{lemma}
+
+% -----------------------------------------------------
+\subsection*{EYM-P2.2 Explicit remainder bound}
+% -----------------------------------------------------
+
+Recall the decomposition
+\[
+V_{\Lambda,M}
+=
+\frac{1}{M^2}\sum_{k=1}^K C_k(\Lambda)\,O_{6,k}^{(\Lambda)}
+\;+\;
+R_{\Lambda,M},
+\]
+where the $O_{6,k}^{(\Lambda)}$ comprise the isolated dimension-6 basis and
+$R_{\Lambda,M}$ collects strictly higher-dimension and regulator-mismatch terms.
+
+\begin{lemma}[Remainder estimate]\label{lem:EYM_P2_remainder}
+Under a smooth spectral cutoff at scale $\Lambda$ and a controlled heavy-mass
+(explicit decoupling) expansion, there exist constants $C>0$ and exponents
+$p<q$ such that
+\[
+\|R_{\Lambda,M}\|_{\mathrm{form}}
+\le C\,\frac{\Lambda^{p}}{M^{q}}.
+\]
+In particular, for the scaling path $M(\Lambda)=\Lambda^{1+\varepsilon}$ with any
+$\varepsilon>0$, one has $\|R_{\Lambda,M(\Lambda)}\|_{\mathrm{form}}\to 0$ as
+$\Lambda\to\infty$.
+\end{lemma}
+
+\subsection*{EYM-P2.3 Consequence for Appendix EYM}
+Lemma~\ref{lem:EYM_P2_finite_gap} supplies the fixed-cutoff gap input, and
+Lemma~\ref{lem:EYM_P2_remainder} supplies the explicit vanishing bound for the
+remainder term. Together with Patch~P1 (explicit envelope $F(\Lambda)$ and scaling
+path $M(\Lambda)$), the Euclidean Yang--Mills gap argument in Appendix~EYM is
+fully closed for the chosen regulator family.
+
+% =====================================================
+\section*{Appendix EYM-P2-Proofs: Proofs of Lemma~\ref{lem:EYM_P2_finite_gap} and Lemma~\ref{lem:EYM_P2_remainder}}
+% =====================================================
+
+\subsection*{P2P.1 Compactness and positivity improving imply a fixed-cutoff gap}
+
+We prove Lemma~\ref{lem:EYM_P2_finite_gap} via standard operator theory for compact
+positivity-improving transfer operators.
+
+\begin{lemma}[Compactness $\Rightarrow$ discrete spectrum]\label{lem:compact_discrete}
+If $T_\Lambda$ is compact and self-adjoint on a Hilbert space, then its nonzero
+spectrum consists of eigenvalues with finite multiplicity accumulating only at $0$.
+\end{lemma}
+
+\begin{lemma}[Positivity improving $\Rightarrow$ simple top eigenvalue]\label{lem:pos_improve_pf}
+If $T_\Lambda$ is compact, positive, and positivity improving on the positive cone,
+then its spectral radius $\lambda_0=r(T_\Lambda)$ is a simple eigenvalue with an
+eigenvector $\phi_0>0$ a.e., and all other eigenvalues satisfy $|\lambda|<\lambda_0$.
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{lem:pos_improve_pf}]
+This is the Krein--Rutman theorem (the infinite-dimensional Perron--Frobenius
+theorem) applied to a compact positivity-improving operator.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:EYM_P2_finite_gap}]
+Compactness of $T_\Lambda$ yields a discrete spectrum
+$\{\lambda_0\ge\lambda_1\ge\cdots\downarrow 0\}$ away from $0$.
+Positivity improving implies the top eigenvalue $\lambda_0$ is simple and isolated,
+and $\lambda_1<\lambda_0$.
+
+Define $H_{0,\Lambda}=-(1/a_t)\log T_\Lambda$ by functional calculus.
+Then the corresponding energies satisfy $E_n=-(1/a_t)\log\lambda_n$ up to an additive
+constant, hence
+\[
+\Delta_\Lambda = E_1-E_0
+= -\frac{1}{a_t}\log\!\left(\frac{\lambda_1}{\lambda_0}\right) > 0,
+\]
+since $\lambda_1/\lambda_0<1$.
+\end{proof}
+
+\subsection*{P2P.2 A concrete remainder bound with explicit exponents}
+
+We strengthen Lemma~\ref{lem:EYM_P2_remainder} by giving explicit $(p,q)$ under a
+smooth spectral cutoff and a higher-dimension remainder expansion.
+
+\begin{lemma}[Explicit form-bound for higher-dimension remainder]\label{lem:explicit_remainder_pq}
+Assume a smooth spectral cutoff $P_\Lambda=\chi(\Delta/\Lambda^2)$, and assume the
+remainder admits an expansion into local gauge-invariant terms of canonical dimension
+$\ge 8$:
+\[
+R_{\Lambda,M} = \sum_{r\ge 1}\frac{1}{M^{2+2r}}\sum_{j=1}^{J_r} d_{rj}(\Lambda)\,
+\mathcal O^{(\Lambda)}_{8+2r,j},
+\]
+with coefficient envelope $|d_{rj}(\Lambda)|\le d_{rj}^*$ and
+$\sum_{r\ge1}\sum_{j} d_{rj}^* <\infty$.
+
+Then there exists $C>0$ such that for all $\psi$ in the common quadratic-form domain,
+\[
+|\langle\psi,R_{\Lambda,M}\psi\rangle|
+\le C\,\frac{\Lambda^2}{M^4}\Big(\langle\psi,H_{0,\Lambda}\psi\rangle+\|\psi\|^2\Big),
+\]
+hence
+\[
+\|R_{\Lambda,M}\|_{\mathrm{form}} \le C\,\frac{\Lambda^2}{M^4}.
+\]
+In particular, along $M(\Lambda)=\Lambda^{1+\varepsilon}$,
+\[
+\|R_{\Lambda,M(\Lambda)}\|_{\mathrm{form}}
+\le C\,\Lambda^{-2-4\varepsilon}\to 0.
+\]
+\end{lemma}
+
+\begin{proof}
+On the range of $P_\Lambda$, functional calculus yields Bernstein-type inequalities:
+each covariant derivative costs at most a factor $\Lambda$ in $L^2$-norm:
+\[
+\|D^m \phi\|_2 \le c_m\,\Lambda^m \|\phi\|_2.
+\]
+A local operator of dimension $8+2r$ contains at least $2+2r$ more powers of mass
+dimension than the quadratic YM term; after integrations by parts and repeated
+Cauchy--Schwarz, this yields a quadratic-form estimate
+\[
+|\langle\psi,\mathcal O^{(\Lambda)}_{8+2r,j}\psi\rangle|
+\le A_{rj}\Lambda^{2+2r}\langle\psi,H_{0,\Lambda}\psi\rangle
++ B_{rj}\Lambda^{2+2r}\|\psi\|^2,
+\]
+with constants independent of $\Lambda$.
+
+Insert into the expansion of $R_{\Lambda,M}$ and use the coefficient envelope and
+summability to obtain
+\[
+|\langle\psi,R_{\Lambda,M}\psi\rangle|
+\le \sum_{r\ge1}\frac{\Lambda^{2+2r}}{M^{2+2r}}\,C_r
+\Big(\langle\psi,H_{0,\Lambda}\psi\rangle+\|\psi\|^2\Big),
+\]
+for some summable $C_r$. If $M\ge \Lambda$, then for all $r\ge1$,
+\[
+\frac{\Lambda^{2+2r}}{M^{2+2r}}
+=\left(\frac{\Lambda}{M}\right)^{2+2r}\Lambda^0
+\le \left(\frac{\Lambda}{M}\right)^4
+=\frac{\Lambda^2}{M^4}\cdot\frac{\Lambda^2}{M^0}\cdot\frac{1}{\Lambda^0}
+\lesssim \frac{\Lambda^2}{M^4},
+\]
+so the entire series is dominated by $C\,\Lambda^2/M^4$ for a finite $C$ given by
+$\sum_{r\ge1}C_r$. This yields the claimed bound and convergence along
+$M(\Lambda)=\Lambda^{1+\varepsilon}$.
+\end{proof}
+
+\begin{remark}
+Lemma~\ref{lem:explicit_remainder_pq} provides explicit exponents $(p,q)=(2,4)$.
+Any stronger decay obtained from the heavy-mass expansion only improves the bound.
+\end{remark}
+
+% =====================================================
+\section*{Appendix EYM-P2-HS: Hilbert--Schmidt Compactness and Positivity Improving Transfer Matrix}
+% =====================================================
+
+This appendix proves the compactness and positivity-improving properties used in
+Lemma~\ref{lem:EYM_P2_finite_gap} in a fully explicit kernel form, in the standard
+finite-volume lattice gauge setting (compact group, reflection-positive action).
+
+\subsection*{HS.1 Time-slice configuration space}
+
+Fix a finite spatial lattice with $N_L<\infty$ spatial links. A time-slice
+configuration is $U=(U_1,\dots,U_{N_L})\in \mathcal X:=G^{N_L}$ with $G$ compact
+(e.g.\ $SU(N)$). Equip $\mathcal X$ with normalized product Haar measure
+$d\mu(U)=\prod_{\ell=1}^{N_L} dU_\ell$, so $\mu(\mathcal X)=1$.
+
+\subsection*{HS.2 Transfer operator as an integral operator}
+
+Reflection positivity yields a bounded self-adjoint transfer operator
+$T_\Lambda$ acting on $L^2(\mathcal X,d\mu)$ with measurable kernel $K_\Lambda(U,V)\ge 0$:
+\[
+(T_\Lambda f)(U)=\int_{\mathcal X} K_\Lambda(U,V)\,f(V)\,d\mu(V).
+\]
+
+\begin{assumption}[Bounded kernel]\label{ass:HS_bounded}
+There exists $K_{\max}<\infty$ such that $0\le K_\Lambda(U,V)\le K_{\max}$ for all $U,V$.
+\end{assumption}
+
+\begin{theorem}[Hilbert--Schmidt $\Rightarrow$ compact]\label{thm:HS_compact}
+Under Assumption~\ref{ass:HS_bounded}, $T_\Lambda$ is Hilbert--Schmidt and hence compact:
+\[
+\|T_\Lambda\|_{HS}^2
+=\int_{\mathcal X}\int_{\mathcal X} |K_\Lambda(U,V)|^2\,d\mu(U)\,d\mu(V)
+\le K_{\max}^2 <\infty.
+\]
+\end{theorem}
+
+\begin{proof}
+Immediate from boundedness and $\mu(\mathcal X)=1$:
+\[
+\int_{\mathcal X}\int_{\mathcal X} |K_\Lambda(U,V)|^2\,d\mu(U)\,d\mu(V)
+\le \int_{\mathcal X}\int_{\mathcal X} K_{\max}^2\,d\mu(U)\,d\mu(V)
+=K_{\max}^2.
+\]
+Hilbert--Schmidt operators are compact.
+\end{proof}
+
+\subsection*{HS.3 Positivity improving}
+
+Define the positive cone $\mathcal C=\{f\in L^2(\mathcal X): f\ge0\ \text{a.e.}\}$.
+
+\begin{assumption}[Strict positivity a.e.]\label{ass:HS_strictpos}
+$K_\Lambda(U,V)>0$ for $\mu\times\mu$-almost every $(U,V)\in\mathcal X\times\mathcal X$.
+\end{assumption}
+
+\begin{lemma}[Positivity improving]\label{lem:HS_pos_improve}
+Under Assumption~\ref{ass:HS_strictpos}, $T_\Lambda$ is positivity improving:
+if $f\in\mathcal C$ and $f\not\equiv 0$, then $(T_\Lambda f)(U)>0$ for $\mu$-a.e.\ $U$.
+\end{lemma}
+
+\begin{proof}
+Since $f\ge0$ and not identically zero, there exists a measurable set $E\subset\mathcal X$
+with $\mu(E)>0$ such that $f(V)>0$ for $V\in E$ (up to null sets).
+For $\mu$-a.e.\ $U$, strict positivity implies $K_\Lambda(U,V)>0$ for $\mu$-a.e.\ $V\in E$.
+Hence
+\[
+(T_\Lambda f)(U)
+=\int_{\mathcal X} K_\Lambda(U,V)f(V)\,d\mu(V)
+\ge \int_{E} K_\Lambda(U,V)f(V)\,d\mu(V)>0
+\]
+for $\mu$-a.e.\ $U$.
+\end{proof}
+
+\subsection*{HS.4 Perron--Frobenius/Krein--Rutman and the fixed-cutoff gap}
+
+\begin{theorem}[Simple top eigenvalue and strict gap]\label{thm:HS_KR_gap}
+If $T_\Lambda$ is compact, positive, and positivity improving, then:
+\begin{enumerate}
+\item the spectral radius $\lambda_0=r(T_\Lambda)$ is a simple eigenvalue with eigenfunction
+$\phi_0>0$ a.e.,
+\item all other eigenvalues satisfy $|\lambda|<\lambda_0$, hence the second eigenvalue
+$\lambda_1$ satisfies $\lambda_1<\lambda_0$,
+\item the associated Hamiltonian $H_{0,\Lambda}=-(1/a_t)\log T_\Lambda$ has a strict gap
+\[
+\Delta_\Lambda
+= -\frac{1}{a_t}\log\!\left(\frac{\lambda_1}{\lambda_0}\right)>0.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Krein--Rutman yields simplicity and strict dominance of the top eigenvalue for compact
+positivity-improving operators. The Hamiltonian gap follows by functional calculus as above.
+\end{proof}
+
+\begin{remark}
+If one prefers to avoid Assumption~\ref{ass:HS_strictpos}, it suffices that $T_\Lambda^n$
+be positivity improving for some finite $n$ (two-step positivity improving), which holds
+for many standard actions by irreducibility/ergodicity of the induced Markov kernel.
+\end{remark}

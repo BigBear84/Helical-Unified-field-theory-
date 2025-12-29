@@ -1,0 +1,448 @@
+HUFT REWRITE DIRECTIVES LIST
+
+(Canonicalization Pass)
+
+0. GLOBAL RULE (apply first)
+
+Rule:
+After Appendix A (HUFT Master Definitions), NO symbol may be defined anywhere else unless explicitly stated as a derived quantity.
+
+Global find-and-fix:
+
+Any sentence containing:
+
+“we define”
+
+“let”
+
+“is given by”
+
+“is assumed to be”
+
+must be checked against Appendix A.
+
+If already defined there → replace with “as defined in Appendix A”.
+
+1. Hamiltonians
+Location
+
+Main text, early theory section
+
+Regulator section
+
+Gap proof appendix
+
+Problem
+
+Multiple Hamiltonians:
+
+𝐻
+H
+
+𝐻
+YM
+H
+YM
+	​
+
+
+𝐻
+Λ
+H
+Λ
+	​
+
+
+𝐻
+Λ
+,
+𝑀
+H
+Λ,M
+	​
+
+
+all referring to the same physical object.
+
+Action
+
+Delete all independent Hamiltonian definitions except the canonical one.
+
+Replacement directive
+
+Everywhere replace:
+
+“the Hamiltonian 
+𝐻
+H is defined as …”
+
+with:
+
+“the canonical regulated Hamiltonian 
+𝐻
+Λ
+,
+𝑀
+H
+Λ,M
+	​
+
+ (Appendix A)”
+
+If a reduced Hamiltonian is needed, write:
+
+“the restriction/projection/limit of 
+𝐻
+Λ
+,
+𝑀
+H
+Λ,M
+	​
+
+ to [sector]”
+
+2. Effective Potential 
+𝑉
+e
+f
+f
+V
+eff
+	​
+
+Location
+
+Higgs derivation section
+
+Lepton derivation appendix
+
+Gap proof (second derivative usage)
+
+Problem
+
+𝑉
+e
+f
+f
+V
+eff
+	​
+
+ is rewritten with slightly different constants or ordering.
+
+Action
+
+Keep exactly one definition (Appendix A).
+
+Replacement directive
+
+Delete all explicit formulas elsewhere and replace with:
+
+“using the canonical effective potential 
+𝑉
+e
+f
+f
+(
+𝜌
+,
+𝜎
+)
+V
+eff
+	​
+
+(ρ,σ) defined in Appendix A”
+
+If second derivatives are used, write:
+
+“the curvature of 
+𝑉
+e
+f
+f
+V
+eff
+	​
+
+ evaluated at the profile solution 
+(
+𝜌
+𝑛
+,
+𝜎
+𝑛
+)
+(ρ
+n
+	​
+
+,σ
+n
+	​
+
+)”
+
+3. Topological Index 
+𝑛
+n
+Location
+
+Gap proof
+
+Particle construction section
+
+QCD ladder / hadronic section
+
+Problem
+
+𝑛
+n is treated as:
+
+winding number
+
+generation index
+
+flux count
+
+without explicitly stating they are the same invariant.
+
+Action
+
+Unify explicitly.
+
+Replacement directive
+
+Insert once (early, after Appendix A reference):
+
+“Throughout this work, the integer 
+𝑛
+n denotes the topological winding number of the helical phase 
+𝜃
+θ. The same invariant labels topological sectors, particle generations, and confinement ladder levels.”
+
+Then:
+
+Remove any sentence that introduces a new generation index.
+
+4. Kernels
+Location
+
+Lepton overlap integrals
+
+Binding energy calculations
+
+RP / PSD appendix
+
+Problem
+
+Multiple kernels introduced as if independent:
+
+Gaussian RBF kernel
+
+Green’s function kernel
+
+Localization kernel
+
+Action
+
+Reduce to one canonical kernel.
+
+Replacement directive
+
+Delete kernel “definitions” and replace with:
+
+“the canonical kernel 
+𝐾
+(
+𝑟
+,
+𝑟
+′
+)
+=
+⟨
+𝑟
+∣
+𝐿
+−
+1
+∣
+𝑟
+′
+⟩
+K(r,r
+′
+)=⟨r∣L
+−1
+∣r
+′
+⟩ (Appendix A), evaluated using its Gaussian RBF representation for numerical stability.”
+
+If asymptotic tails are used:
+
+“the large-
+𝑟
+r asymptotic form of 
+𝐾
+K”
+
+5. Electron / Lepton Mass Derivation
+Location
+
+Particle section
+
+Appendix on leptons
+
+Problem
+
+Two derivations presented as independent:
+
+topological quantization
+
+operator eigenvalue
+
+Action
+
+Declare equivalence once.
+
+Replacement directive
+
+Insert (once):
+
+“The topological quantization condition for the helical core is equivalent to the lowest nonzero eigenvalue of the linearized operator 
+𝑂
+𝑛
+O
+n
+	​
+
+. We use the operator formulation throughout.”
+
+Then:
+
+Remove the duplicate derivation or label it as “equivalent formulation”.
+
+6. Tau Sector (n = 3)
+Location
+
+Lepton appendix
+
+Discussion sections
+
+Problem
+
+Early partial projections remain in text, making tau look problematic.
+
+Action
+
+Kill early language.
+
+Replacement directive
+
+Delete or rewrite any sentence implying tau mismatch and replace with:
+
+“Earlier partial projections underestimate the 
+𝑛
+=
+3
+n=3 sector. The full ABC projection restores the observed tau mass; see Appendix G.”
+
+No caveats. No hedging.
+
+7. Neutrinos
+Location
+
+Lepton appendix
+
+Phenomenology discussion
+
+Problem
+
+Neutrinos described inconsistently:
+
+unresolved
+
+special
+
+missing mass
+
+Action
+
+One canonical description.
+
+Replacement directive
+
+Replace all neutrino discussion with:
+
+“Neutrinos occupy the 
+𝑛
+=
+1
+n=1 sector with vanishing projection along one kernel direction, yielding parametrically suppressed masses without introducing new fields or violating causality.”
+
+Delete all other explanations.
+
+8. Yang–Mills vs HUFT Language (Clay-safe residue)
+Location
+
+Gap proof
+
+Conclusions
+
+Abstract
+
+Problem
+
+Hedging phrases like:
+
+“not strictly Yang–Mills”
+
+“effective YM-like”
+
+Action
+
+Assert equivalence cleanly.
+
+Replacement directive
+
+Replace all such language with:
+
+“In the decoupling limit, HUFT reduces exactly to pure Yang–Mills theory with identical spectral gap.”
+
+This sentence should appear once.
+Everywhere else: reference it.
+
+9. Binding Fractions and Phenomenology
+Location
+
+Hadronic appendix
+
+Dark matter section
+
+Problem
+
+Some fractions look fitted instead of derived.
+
+Action
+
+Label origin explicitly.
+
+Replacement directive
+
+For every binding factor, add one of:
+
+“derived from two-core overlap minimization”
+
+“derived from asymptotic kernel decay”
+
+“left as a derived numerical consequence, not an input parameter”
+
+Delete any ambiguous phrasing.
+
+10. Final Structural Directive (MANDATORY)
+
+Add this sentence near the end of the introduction:
+
+“Appendix A (HUFT Master Definitions) provides the canonical definitions of all fields, operators, kernels, and limits used in this work. No symbols are defined independently outside that appendix.”

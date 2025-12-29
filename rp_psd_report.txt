@@ -1,0 +1,12 @@
+HUFT RP / PSD CHECK REPORT (Transfer + HS kernels)
+
+A= 100 | a_s=0.050 a_t=0.020 | N=32 | m_eff=1.300000 | eig_min=2.223e-14 eig_max=9.668e-01 | PSD=PASS
+A= 200 | a_s=0.040 a_t=0.015 | N=32 | m_eff=1.050000 | eig_min=1.004e-14 eig_max=9.836e-01 | PSD=PASS
+A= 400 | a_s=0.030 a_t=0.012 | N=32 | m_eff=0.925000 | eig_min=9.926e-15 eig_max=9.898e-01 | PSD=PASS
+A= 800 | a_s=0.020 a_t=0.008 | N=32 | m_eff=0.862500 | eig_min=9.935e-15 eig_max=9.941e-01 | PSD=PASS
+
+Construction notes:
+1) L is SPD (periodic 1D Laplacian/a_s^2 + m_eff^2 I).
+2) Transfer kernel T = exp(-a_t L) computed by spectral decomposition.
+3) Gram kernel G = sym(T) is SPD; HS factor Q = chol(G) so G = Q Q^T.
+4) PSD check is min eigenvalue of G >= -1e-10.

@@ -1,0 +1,146 @@
+% =========================
+% HUFT CANONICAL SYMBOL TABLE
+% =========================
+\section*{HUFT Canonical Symbol Table (Master Reference)}
+
+\subsection*{Core Setting}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.72\linewidth}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Canonical meaning (single source of truth)} \\
+\midrule
+$\mathbb{M}^{1,3}$ & Minkowski spacetime, signature $(+,-,-,-)$. \\
+$\hbar=c=1$ & Natural units. Energies, masses in GeV. \\
+$x^\mu$ & Spacetime coordinate $(t,\mathbf{x})$. \\
+$r$ & Radial coordinate (in symmetry-reduced BVPs). \\
+\bottomrule
+\end{longtable}
+
+\subsection*{Fields and Decomposition}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.72\linewidth}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Canonical meaning} \\
+\midrule
+$\phi(x)$ & Helical field (complex), written $\phi=\rho e^{i\theta}$. \\
+$\rho(x)$ & Helical amplitude, $\rho\ge 0$. \\
+$\theta(x)$ & Helical phase (topological winding carrier). \\
+$\sigma(x)$ & Compression scalar field (real). \\
+$A_\mu(x)$ & Gauge field (when present in YM/EW sectors). \\
+$F_{\mu\nu}$ & Field strength tensor associated to $A_\mu$. \\
+\bottomrule
+\end{longtable}
+
+\subsection*{Parameters and Couplings}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.72\linewidth}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Canonical meaning} \\
+\midrule
+$v_\phi$ & Helical vacuum scale (VEV parameter in $\rho$ potential). \\
+$v_\sigma$ & Compression vacuum scale (VEV parameter in $\sigma$ potential). \\
+$\lambda_\phi$ & Self-coupling of $\rho$ sector. \\
+$\lambda_\sigma$ & Self-coupling of $\sigma$ sector. \\
+$g_{\phi\sigma}$ & Cross-coupling between $\rho$ and $\sigma$ sectors. \\
+$\kappa$ & Helicity/topological coupling coefficient (as defined in HUFT Hamiltonian/Lagrangian). \\
+$\kappa_{\mathrm{eff}}$ & Effective $\kappa$ after string/flux corrections (k-string correction). \\
+$e$ & Charge unit (flux quantization parameter). \\
+$g,g'$ & Electroweak gauge couplings (if EW sector is instantiated). \\
+$v_H$ & Higgs VEV ($\approx246$ GeV) for EW mass relations. \\
+$\alpha$ & Color/sector factor (only when explicitly defined; otherwise forbidden). \\
+$L_0$ & Reference length scale used in ladder/spacing normalizations (must be defined once). \\
+\bottomrule
+\end{longtable}
+
+\subsection*{Effective Potential and Profiles}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.72\linewidth}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Canonical meaning} \\
+\midrule
+$V_{\mathrm{eff}}(\rho,\sigma)$ &
+Canonical HUFT effective potential:
+$\frac{\lambda_\phi}{4}(\rho^2-v_\phi^2)^2+
+\frac{\lambda_\sigma}{4}(\sigma^2-v_\sigma^2)^2+
+\frac{g_{\phi\sigma}}{2}(\rho^2-v_\phi^2)(\sigma^2-v_\sigma^2)$. \\
+$(\rho_n(r),\sigma_n(r))$ & Static radial vortex/core profiles for winding $n$. \\
+$\mathcal{L}$ & Linearized radial operator (about a profile), defining tails/Green kernel. \\
+$m_{\mathrm{eff}}$ & Effective mass parameter in the linearized operator/tail (defined by curvature of $V_{\mathrm{eff}}$). \\
+\bottomrule
+\end{longtable}
+
+\subsection*{Regulators, Limits, and Operators}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.72\linewidth}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Canonical meaning} \\
+\midrule
+$\Lambda$ & UV regulator label (cutoff index / lattice spacing / mode truncation parameter). \\
+$M$ & Heavy decoupling mass scale used for controlled limit. \\
+$H_{\Lambda,M}$ &
+Canonical regulated HUFT Hamiltonian (single defined object). All other $H$ notations must map to it. \\
+$H_{\mathrm{YM},\Lambda}$ & Regulated pure Yang--Mills Hamiltonian (same regulator $\Lambda$). \\
+$R_{\Lambda,M}$ & Remainder/induced operator after integrating out heavy modes. \\
+$Q_{\Lambda,M}[\Psi]$ & Quadratic form $Q_{\Lambda,M}[\Psi]=\langle\Psi,H_{\Lambda,M}\Psi\rangle$. \\
+$\|\cdot\|_{\mathrm{form}}$ & Form norm on the common form domain (Kato sense). \\
+$a(M),b(M)$ &
+Kato-type relative form bounds: $\|R_{\Lambda,M}\|_{\mathrm{form}}
+\le a(M)\,H_{\mathrm{YM},\Lambda}+b(M)$ with $a(M)\to 0$ as $M\to\infty$. \\
+\bottomrule
+\end{longtable}
+
+\subsection*{Topology, Sectors, and Gap}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.72\linewidth}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Canonical meaning} \\
+\midrule
+$n\in\mathbb{Z}$ & \textbf{Topological winding number of $\theta$}. Also labels sectors/generations/ladder levels (same invariant). \\
+$\mathcal{H}$ & Full Hilbert space of the regulated theory. \\
+$\mathcal{H}_n$ & Topological sector subspace for winding $n$; $\mathcal{H}=\bigoplus_n\mathcal{H}_n$. \\
+$E_0(\Lambda,M)$ & Ground-state energy of $H_{\Lambda,M}$ (in the full Hilbert space or specified sector). \\
+$c$ & Uniform topological coercivity constant (must be shown independent of $\Lambda,M$ where claimed). \\
+$\Delta_{0,\Lambda}$ & Regulated YM mass gap (lowest nonzero spectral point of $H_{\mathrm{YM},\Lambda}$). \\
+$\Delta$ & Physical mass gap defined by controlled limit along $M(\Lambda)$ and $\Lambda\to\infty$. \\
+\bottomrule
+\end{longtable}
+
+\subsection*{Kernels and Positivity}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.72\linewidth}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Canonical meaning} \\
+\midrule
+$K(r,r')$ &
+Canonical kernel: Green kernel of the linearized operator,
+$K(r,r')=\langle r|\mathcal{L}^{-1}|r'\rangle$. \\
+$K_{\mathrm{RBF}}(r,r')$ & Gaussian RBF representation of $K$ used numerically: $\exp(-(r-r')^2/(2\ell^2))$ (regulated surrogate). \\
+$\ell$ & Kernel length-scale parameter in the Gaussian surrogate (fixed by matching to $\mathcal{L}$ or tail length). \\
+$\mathrm{PSD}$ & Positive semidefinite property: Gram matrix eigenvalues $\ge 0$ (within tolerance). \\
+$\mathrm{RP}$ & Reflection positivity (Osterwalder--Schrader / transfer matrix positivity condition). \\
+\bottomrule
+\end{longtable}
+
+\subsection*{Particle Construction Map and Masses}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.72\linewidth}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Canonical meaning} \\
+\midrule
+$\mathcal{P}(n,\text{mode})$ & Particle assignment map from sector $n$ and excitation mode to PDG particle ID. \\
+$\mathcal{O}_n$ &
+Linearized excitation operator about the $n$-core, e.g.
+$\mathcal{O}_n=-\nabla^2+\left.\frac{\partial^2V_{\mathrm{eff}}}{\partial\rho^2}\right|_{(\rho_n,\sigma_n)}$ (or specified block form). \\
+$m_e,m_\mu,m_\tau$ & Lepton masses from the lowest appropriate eigenvalues/quantization conditions in $n=1,2,3$. \\
+$m_W,m_Z$ & Gauge boson masses from SSB relations with couplings $(g,g')$ and $v_H$ (not from fermion calibration constants). \\
+$m_H$ & Higgs mass from curvature: $m_H^2=\left.\frac{d^2V_{\mathrm{eff}}}{dh^2}\right|_{v_H}$ (with stated mixing if present). \\
+$M_{\mathrm{QCD}}(n)$ & QCD ladder/core energy scale associated with winding/flux level $n$ (defined once; never re-fit). \\
+$\Delta E_{\mathrm{bind}}$ & Binding energy correction from two-core overlap or tail-kernel computation. \\
+$f_{\mathrm{bind}}$ & Binding fraction defined by $\Delta E_{\mathrm{bind}} = -f_{\mathrm{bind}}\,M_{\mathrm{core}}$ (only if derived, not guessed). \\
+m$_{\mathrm{DM}}$ & Dark matter candidate mass in HUFT (must be derived from the same canonical ladder + kernel rules, not a free fit). \\
+\bottomrule
+\end{longtable}
+
+\subsection*{Forbidden / Non-canonical Symbols (Do Not Use Without Defining Here)}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.72\linewidth}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Rule} \\
+\midrule
+Any $H$ not equal to $H_{\Lambda,M}$ & Must be rewritten as shorthand projection/limit of $H_{\Lambda,M}$. \\
+Any kernel $K$ not mapped to $\mathcal{L}^{-1}$ & Must be shown equivalent (representation/regularization) or removed. \\
+Any new ``generation index'' separate from $n$ & Forbidden. Generations must use the same $n$ invariant. \\
+Any fitted scale inserted after calibration rules & Forbidden unless explicitly justified as derived from canonical objects. \\
+\bottomrule
+\end{longtable}
